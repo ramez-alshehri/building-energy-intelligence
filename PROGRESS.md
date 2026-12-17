@@ -7,7 +7,8 @@
 - P02-A: approved.
 - P02-B: approved.
 - P03-A: approved.
-- P03-B, P03-C and P04–P13: not started.
+- P03-B: approved.
+- P03-C and P04–P13: not started.
 
 Four source files have been acquired and verified locally. No cohort selected or analysis/model/dashboard built. No measured project results exist yet.
 
@@ -21,6 +22,7 @@ Four source files have been acquired and verified locally. No cohort selected or
 | 2026-12-17 | P02-A | Approved | Source metadata and pinned manifest verified; license discrepancy recorded |
 | 2026-12-17 | P02-B | Approved | Four files verified against pinned sizes and SHA-256 hashes |
 | 2026-12-17 | P03-A | Approved | Four files profiled, structural relationships documented |
+| 2026-12-17 | P03-B | Approved | Annual meter and weather quality verified; 541 shared buildings profiled |
 
 ## P00-B — Local environment verification
 
@@ -71,6 +73,15 @@ Four source files have been acquired and verified locally. No cohort selected or
 - Findings: 17,544 rows each for electricity and chilled water, 1,636 metadata rows, 331,166 weather rows. Shared meter headers 541; metadata and weather each have 19 sites. See DATA_PROFILE.md for counts and limitations.
 - Blockers: none for profiling. Type samples, timestamp coverage, site-time alignment and data quality require further validation. Redistribution license discrepancy remains unresolved.
 - Next proposed task: P03-B, subject to separate assignment.
+
+## P03-B — Data quality audit
+
+- Changed files: scripts/audit_data_quality.py, DATA_QUALITY_REPORT.md and PROGRESS.md. Detailed JSON outputs are local under artifacts/quality/.
+- Commands and tests: ran the audit and its synthetic fixtures using Python standard library. Four pinned sizes and SHA-256 hashes matched. Annual observation counts and join figures reconciled. Git exclusion and whitespace checks passed.
+- Findings: complete nominal meter timestamp grids in both years. Missing electricity readings were 5.37% and 4.11% and chilled-water readings were 10.42% and 3.47% in 2016 and 2017 respectively. Weather gaps were 813 and 1,357 nominal site-hours.
+- Shared buildings: 105 of 541 had finite readings for both meters at every nominal hour in 2016, and 198 in 2017. These counts include zeros. No cohort selected.
+- Blockers: none for the audit. Timezone and daylight-saving alignment, weather sentinel semantics and redistribution terms remain unresolved.
+- Next proposed task: P03-C after separate assignment.
 
 ## Update template
 - Task ID:
