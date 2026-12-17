@@ -6,7 +6,8 @@
 - P01: approved.
 - P02-A: approved.
 - P02-B: approved.
-- P03–P13: not started.
+- P03-A: approved.
+- P03-B, P03-C and P04–P13: not started.
 
 Four source files have been acquired and verified locally. No cohort selected or analysis/model/dashboard built. No measured project results exist yet.
 
@@ -19,6 +20,7 @@ Four source files have been acquired and verified locally. No cohort selected or
 | 2026-12-17 | P01 | Approved | Business requirements and nine proposed KPI definitions documented |
 | 2026-12-17 | P02-A | Approved | Source metadata and pinned manifest verified; license discrepancy recorded |
 | 2026-12-17 | P02-B | Approved | Four files verified against pinned sizes and SHA-256 hashes |
+| 2026-12-17 | P03-A | Approved | Four files profiled, structural relationships documented |
 
 ## P00-B — Local environment verification
 
@@ -61,6 +63,14 @@ Four source files have been acquired and verified locally. No cohort selected or
 - Git exclusion: data/raw/ and .part paths matched .gitignore; no raw files were tracked before acquisition. Post-acquisition index check performed.
 - Blockers: none for local acquisition. License discrepancy remains unresolved for redistribution. No CSV contents were inspected or cleaned.
 - Next proposed task: P03 — Data understanding, subject to separate authorization.
+
+## P03-A — Dataset profiling
+
+- Changed files: scripts/profile_data.py, DATA_PROFILE.md, DATA_DICTIONARY.md, PROGRESS.md and ignored local artifacts/profiling/profile.json.
+- Commands/tests: python -B scripts/profile_data.py; git status, git check-ignore, git ls-files and git diff --check.
+- Findings: 17,544 rows each for electricity and chilled water, 1,636 metadata rows, 331,166 weather rows. Shared meter headers 541; metadata and weather each have 19 sites. See DATA_PROFILE.md for counts and limitations.
+- Blockers: none for profiling. Type samples, timestamp coverage, site-time alignment and data quality require further validation. Redistribution license discrepancy remains unresolved.
+- Next proposed task: P03-B, subject to separate assignment.
 
 ## Update template
 - Task ID:
