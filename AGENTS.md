@@ -19,3 +19,12 @@
 
 ## Handoff
 Return: task ID, status, changed files, commands and test outcomes, key findings, blockers, and one proposed next task. Keep it concise. Do not claim completion beyond evidence.
+
+## Communication requirements
+
+- Always communicate with the project owner in Arabic.
+- Report actions, findings, errors, and recommendations in Arabic.
+- Keep code, identifiers, file names, documentation, and dashboard labels in English.
+- Keep responses concise.
+- Do not use plugins or subagents unless explicitly authorized.
+- Avoid publishing personal paths or sensitive environment details.
