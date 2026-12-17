@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-local data, secrets and generated artifacts
+.env.*
+!.env.example
+/data/raw/
+/data/interim/
+/data/processed/
+/data/downloads/
+/artifacts/
+/models/
+*.pbix
+*.pbit
+*.duckdb
+*.sqlite
+*.sqlite3
+*.parquet
+*.joblib
+*.pkl
+*.pem
+*.key
