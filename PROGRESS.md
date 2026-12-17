@@ -5,9 +5,10 @@
 - P00-B: approved.
 - P01: approved.
 - P02-A: approved.
-- P02-B and P03–P13: not started.
+- P02-B: approved.
+- P03–P13: not started.
 
-No dataset has been downloaded, no cohort selected, and no analysis/model/dashboard built. No measured project results exist yet.
+Four source files have been acquired and verified locally. No cohort selected or analysis/model/dashboard built. No measured project results exist yet.
 
 ## Task log
 
@@ -17,6 +18,7 @@ No dataset has been downloaded, no cohort selected, and no analysis/model/dashbo
 | 2026-12-17 | P00-B | Approved | Local environment verified; details below |
 | 2026-12-17 | P01 | Approved | Business requirements and nine proposed KPI definitions documented |
 | 2026-12-17 | P02-A | Approved | Source metadata and pinned manifest verified; license discrepancy recorded |
+| 2026-12-17 | P02-B | Approved | Four files verified against pinned sizes and SHA-256 hashes |
 
 ## P00-B — Local environment verification
 
@@ -48,6 +50,17 @@ No dataset has been downloaded, no cohort selected, and no analysis/model/dashbo
 - Limitations: Zenodo lists CC BY 4.0 while the repository LICENSE specifies ShareAlike. Full article text was inaccessible due to a client challenge. Payload checksums and actual data quality remain untested.
 - Blockers: license discrepancy must be clarified before redistribution. No datasets or archives downloaded.
 - Next proposed task: P02-B only after owner review and separate authorization.
+
+
+## P02-B — Authorized data acquisition
+
+- Changed files: scripts/download_data.py, data/README.md, PROGRESS.md and four ignored local files in data/raw/.
+- Revision: 9b97ccbe90096aff42ed4fd6493bf7ae692d7118.
+- Commands/tests: git status, git check-ignore for final and .part paths, disk free-space check, python -B scripts/download_data.py. All four byte counts and SHA-256 hashes matched the pinned manifest.
+- Verified payload: electricity.csv 174,239,039 bytes; chilledwater.csv 78,842,043 bytes; metadata.csv 272,024 bytes; weather.csv 19,457,782 bytes. Total 272,810,888 bytes.
+- Git exclusion: data/raw/ and .part paths matched .gitignore; no raw files were tracked before acquisition. Post-acquisition index check performed.
+- Blockers: none for local acquisition. License discrepancy remains unresolved for redistribution. No CSV contents were inspected or cleaned.
+- Next proposed task: P03 — Data understanding, subject to separate authorization.
 
 ## Update template
 - Task ID:
