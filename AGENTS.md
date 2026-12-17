@@ -1,0 +1,21 @@
+# Agent instructions
+
+## Workflow
+- Execute only the explicitly assigned task ID and scope. Read PROJECT_SCOPE.md, PROGRESS.md and relevant sections of IMPLEMENTATION_PLAN.md and VALIDATION.md first.
+- Inspect git status before editing; preserve unrelated user changes. Read only relevant files; avoid scanning large raw datasets or regenerating unrelated outputs.
+- Use minimal dependencies, small samples for initial checks, and bounded processing. Do not start long downloads, installations, expensive training, or external services without approval.
+- Do not begin the next task automatically. Ask for direction only when a blocker prevents safe progress; otherwise report assumptions.
+- Do not commit, push, merge, publish, or change repository visibility without explicit owner approval. Never delete raw data or overwrite unrelated files.
+- Update PROGRESS.md with actual execution status (not approved until reviewed), commands/tests, changed paths, findings and blockers. Record substantive decisions in DECISIONS.md. Stop after the assigned deliverables.
+
+## Scientific rules
+- No fabricated data, metrics, sources, or successful test claims.
+- Verify source license, meter units, timestamp/timezone, missingness, duplicate keys and join cardinality before analysis.
+- Raw data is immutable and local. Never publish raw/processed data, credentials, or artifacts until redistribution rights and sensitivity are checked.
+- Use chronological splits; fit preprocessing and models on training data only. No future information in features; use validation for threshold/model selection and reserve test for final evaluation.
+- Distinguish measured electricity from thermal chilled-water energy; do not calculate COP without matched equipment power and cooling output. Do not sum these as electrical consumption.
+- Flag deviations for investigation, not diagnosed faults or proven waste. Scenario tariffs are not actual bills or guaranteed savings.
+- Separate retrospective weather-adjusted estimation from operational forecasts using only information available at prediction time.
+
+## Handoff
+Return: task ID, status, changed files, commands and test outcomes, key findings, blockers, and one proposed next task. Keep it concise. Do not claim completion beyond evidence.
