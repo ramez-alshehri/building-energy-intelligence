@@ -4,7 +4,8 @@
 - P00-A: approved.
 - P00-B: approved.
 - P01: approved.
-- P02–P13: not started.
+- P02-A: approved.
+- P02-B and P03–P13: not started.
 
 No dataset has been downloaded, no cohort selected, and no analysis/model/dashboard built. No measured project results exist yet.
 
@@ -15,6 +16,7 @@ No dataset has been downloaded, no cohort selected, and no analysis/model/dashbo
 | 2026-12-17 | P00-A | Approved | Public repository governance files and starter README; raw data excluded by ignore policy |
 | 2026-12-17 | P00-B | Approved | Local environment verified; details below |
 | 2026-12-17 | P01 | Approved | Business requirements and nine proposed KPI definitions documented |
+| 2026-12-17 | P02-A | Approved | Source metadata and pinned manifest verified; license discrepancy recorded |
 
 ## P00-B — Local environment verification
 
@@ -36,6 +38,16 @@ No dataset has been downloaded, no cohort selected, and no analysis/model/dashbo
 - Commands/tests: read governance files and checked git status before editing; inspected document sections and Git diff after editing.
 - Blockers: none for documentation. Source availability and quality remain unverified.
 - Next proposed task: P02 — Source acquisition, subject to owner approval and separate assignment. Not started.
+
+
+## P02-A — Source verification
+
+- Changed files: DATA_SOURCES.md and PROGRESS.md.
+- Commands/tests: GitHub API commit, license and LFS pointer metadata requests; four HTTP HEAD requests returned 200 with matching lengths; Zenodo record API and DOI HEAD checked.
+- Findings: pinned commit 9b97ccbe90096aff42ed4fd6493bf7ae692d7118; four candidate files total 272,810,888 bytes. Documented attribution, raw/cleaned rules and timestamp conventions.
+- Limitations: Zenodo lists CC BY 4.0 while the repository LICENSE specifies ShareAlike. Full article text was inaccessible due to a client challenge. Payload checksums and actual data quality remain untested.
+- Blockers: license discrepancy must be clarified before redistribution. No datasets or archives downloaded.
+- Next proposed task: P02-B only after owner review and separate authorization.
 
 ## Update template
 - Task ID:

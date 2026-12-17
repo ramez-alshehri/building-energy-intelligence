@@ -120,4 +120,3 @@ The proposed workflow can make comparisons and review queues more consistent, ex
 - Electrical and thermal quantities remain separate, and tariff scenarios are labeled hypothetical.
 - Data availability and future validation gates are explicit; no results or accuracy targets are invented.
 - P01 remains pending review until the owner approves it. Source acquisition requires separate assignment.
-
