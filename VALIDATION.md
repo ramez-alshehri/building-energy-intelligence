@@ -22,3 +22,9 @@
 - Review redistribution rights for all included data/artifacts and choose project code license explicitly before release.
 - README distinguishes implemented features, proposed features, source limitations and independent-project status.
 - Owner approves each task before publishing. Target rubric: data 25, methodology 25, code 15, business 20, documentation 15. Score only against evidence; target 90/100, not a preassigned grade.
+
+## Batch 02 verification checkpoint
+
+P04 validates the source-intended nominal join with approved use limited to research. Reconcile unique keys, row counts, weather misses and original fields. Use DST and match filters for the weather pathway, with 2016 train and validation folds and a separate 2017 holdout. Six output digests and pinned input integrity passed. Physical alignment remains an explicit scientific limitation. See DATA_PREPARATION.md.
+
+P05 verified SQLite database integrity, referential integrity, fold and join coverage and independent Python reconciliation for energy, intensity and nominal peak. See DATABASE.md. Power BI reconciliation remains in its own stage.

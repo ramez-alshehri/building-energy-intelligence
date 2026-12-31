@@ -8,9 +8,12 @@
 - P02-B: approved.
 - P03-A: approved.
 - P03-B: approved.
-- P03-C and P04–P13: not started.
+- P03-C: Approved — Research Scope. The owner-authorized cohort policy was verified and the cohort is locked.
+- P04: Approved — Research Scope. Weather linkage uses nominal labels.
+- P05: Approved — Research Scope. Local SQLite and SQL validation results apply to the authorized scope.
+- P06–P13: not started.
 
-Four source files have been acquired and verified locally. No cohort selected or analysis/model/dashboard built. No measured project results exist yet.
+The 20-building cohort is locked. Batch 02 preparation and local SQL are implemented. Batch 02 is Approved — Research Scope following external review, as authorized by the owner. Model training and dashboard work have not started.
 
 ## Task log
 
@@ -23,6 +26,7 @@ Four source files have been acquired and verified locally. No cohort selected or
 | 2026-12-17 | P02-B | Approved | Four files verified against pinned sizes and SHA-256 hashes |
 | 2026-12-17 | P03-A | Approved | Four files profiled, structural relationships documented |
 | 2026-12-17 | P03-B | Approved | Annual meter and weather quality verified; 541 shared buildings profiled |
+| 2026-12-31 | P03-C | Historical hold, superseded | Initial 2016 proposal needed reliability review. The revised cohort was later verified and locked. |
 
 ## P00-B — Local environment verification
 
@@ -82,6 +86,57 @@ Four source files have been acquired and verified locally. No cohort selected or
 - Shared buildings: 105 of 541 had finite readings for both meters at every nominal hour in 2016, and 198 in 2017. These counts include zeros. No cohort selected.
 - Blockers: none for the audit. Timezone and daylight-saving alignment, weather sentinel semantics and redistribution terms remain unresolved.
 - Next proposed task: P03-C after separate assignment.
+
+## Historical checkpoint — P03-C initial selection
+
+- Batch policy and handoff implemented pending review.
+- Ran python -B scripts/select_buildings.py. Synthetic tests, pinned SHA-256 and size checks, and 2016 audit reconciliation passed.
+- Screened 541 shared buildings. 377 qualified, including 55 in Bull / Education. Ranked proposal has 20 buildings and is local under artifacts/selection/.
+- Cohort lock was paused at this checkpoint. Three proposed buildings had electricity zero runs exceeding 720 hours. The longest run was 3,559 nominal hours. P04 and P05 had not started.
+- Owner review was the next action at this checkpoint. The revised cohort now supersedes the initial proposal. See COHORT_SELECTION.md.
+
+## Historical checkpoint — P03-C meter reliability review
+
+- Reviewed three flagged buildings and compared four maximum electricity zero-run limits across all 541 shared buildings using 2016 evidence.
+- Proposed a 720-hour maximum. It leaves 362 eligible overall and 52 in Bull / Education. The revised 20-building proposal replaces three candidates. The threshold and cohort awaited owner review at this checkpoint. The owner subsequently approved both decisions, with technical acceptance recorded later for the research scope.
+- Ran python -B scripts/review_meter_reliability.py. Synthetic fixtures, annual audit reconciliation, deterministic ranking and all four pinned source hashes passed. Local evidence is in ignored artifacts/selection/meter_reliability.json.
+- P04 was pending cohort lock at this checkpoint. Academic schedules and physical cross-meter time alignment remain unverified.
+
+## Historical checkpoint — Cohort lock and independent preparation
+
+The owner authorized the 720-hour electricity criterion and revised cohort. Reranking and direct checks of all 20 buildings passed using 2016 data. The ignored cohort manifest SHA-256 is 844283343acae302d5ea51c9528328171601c2b92cbf562ed08a46af2856ecda. External technical review was pending at this checkpoint.
+
+Ran python -B scripts/prepare_data.py. Pinned inputs matched. Development has 175,680 rows, holdout has 175,200 rows. Independent checks of output digests, partition years, unique keys and quality counts passed. The native weather tables were preserved separately. At this checkpoint, P04 paused at the physical time alignment gate and P05 was pending. The later owner authorization permits nominal research use. See DATA_PREPARATION.md for the evidence and research questions.
+
+## Historical checkpoint — P04 source time investigation
+
+Reviewed the publication, pinned notebooks, Zenodo-linked tag and weather correction history. Sources support intended nominal alignment. Bull physical DST and interval boundaries are unresolved. The old weather pointer differs from the pinned release. See TIME_ALIGNMENT_REVIEW.md.
+
+The existing cohort SHA-256 and all five prepared output digests matched. Native Bull weather includes all four checked Central transition labels. No correction or production weather join had been implemented at this checkpoint. The owner later authorized the nominal research join. Physical alignment remains unverified.
+
+## P04 and P05 completion
+
+P04 produced complete meter-only and nominal research paths and a separately filtered weather path. DST flags cover 40 building-hours and two Bull weather site-hours per year. The weather path has 175,560 rows in 2016 and 174,940 in holdout. The 2016 validation fold starts October 1. Fixtures, input integrity and independent output checks passed. See DATA_PREPARATION.md.
+
+P05 loaded the ignored SQLite database with 350,880 meter rows and 17,529 native weather rows. Integrity, foreign keys, split and join counts and Python KPI reconciliation passed. See DATABASE.md.
+
+Batch 02 entered technical review at this checkpoint. Physical alignment remains unverified and the approved nominal workflow is limited to research and portfolio analysis. No model was fitted.
+
+## Batch 02 technical acceptance audit
+
+Independent review reproduced the locked 20-building ranking from 2016 evidence and reconciled selected raw readings and native weather with the analytical CSV and SQLite outputs. Source and artifact hash checks, unique keys, temporal partitions, SQLite integrity and independent KPI calculations passed. The nominal join overlap check was corrected and an end-to-end synthetic fixture passed. Existing data outputs had zero overlap and were retained.
+
+The technical audit recommended CONDITIONAL PASS for the authorized nominal research and portfolio scope before external review. See BATCH02_TECHNICAL_REVIEW.md for the conditions and complete staging plan. Batch 03 has not started.
+
+## Final Batch 02 acceptance preparation
+
+Python syntax compilation passed for all five new scripts. The three existing synthetic suites passed without running their pipelines. The cohort, four raw files, eleven CSV outputs and the SQLite database matched their recorded fingerprints. Read-only SQLite integrity and foreign-key checks passed. The fold and complete portfolio-hour counts matched the technical review.
+
+Git verified all 19 expected pending paths, 26 ignored local files, an empty staged set and clean whitespace checks. At this checkpoint the technical recommendation was CONDITIONAL PASS for nominal research and portfolio use. See BATCH02_TECHNICAL_REVIEW.md for the commands, values and acceptance conditions.
+
+## External acceptance â€” Batch 02
+
+The owner authorized recording P03-C, P04 and P05 as Approved — Research Scope following external review. Physical timestamp alignment remains unverified, the floor-area definition remains provisional and redistribution rights remain unresolved. Batch 03 requires separate authorization. Before modeling, define feature and target completeness and fit preprocessing on training data only.
 
 ## Update template
 - Task ID:

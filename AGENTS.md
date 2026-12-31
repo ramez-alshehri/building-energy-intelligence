@@ -1,12 +1,12 @@
 # Agent instructions
 
 ## Workflow
-- Execute only the explicitly assigned task ID and scope. Read PROJECT_SCOPE.md, PROGRESS.md and relevant sections of IMPLEMENTATION_PLAN.md and VALIDATION.md first.
+- Execute only explicitly authorized tasks. For a batch explicitly assigned by the owner, follow EXECUTION_POLICY.md and resume from HANDOFF.md. Read PROJECT_SCOPE.md, PROGRESS.md and relevant sections of IMPLEMENTATION_PLAN.md and VALIDATION.md first.
 - Inspect git status before editing; preserve unrelated user changes. Read only relevant files; avoid scanning large raw datasets or regenerating unrelated outputs.
 - Use minimal dependencies, small samples for initial checks, and bounded processing. Do not start long downloads, installations, expensive training, or external services without approval.
-- Do not begin the next task automatically. Ask for direction only when a blocker prevents safe progress; otherwise report assumptions.
+- Advance within an explicitly authorized batch after internal gates pass. Stop at a documented blocker or the batch boundary. Only the owner or external reviewer can approve a milestone.
 - Do not commit, push, merge, publish, or change repository visibility without explicit owner approval. Never delete raw data or overwrite unrelated files.
-- Update PROGRESS.md with actual execution status (not approved until reviewed), commands/tests, changed paths, findings and blockers. Record substantive decisions in DECISIONS.md. Stop after the assigned deliverables.
+- Update PROGRESS.md with actual execution status (not approved until reviewed), commands/tests, changed paths, findings and blockers. Record substantive decisions in DECISIONS.md. Update HANDOFF.md at meaningful checkpoints.
 
 ## Scientific rules
 - No fabricated data, metrics, sources, or successful test claims.
