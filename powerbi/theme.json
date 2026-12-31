@@ -1,0 +1,83 @@
+{
+  "name": "Building Energy Intelligence",
+  "dataColors": [
+    "#0072CE",
+    "#00A878",
+    "#00A9CE",
+    "#D97706",
+    "#003B70",
+    "#52667B",
+    "#6B8AA8",
+    "#DCE5EF"
+  ],
+  "background": "#F3F6FA",
+  "foreground": "#24364B",
+  "tableAccent": "#0072CE",
+  "good": "#00A878",
+  "neutral": "#52667B",
+  "bad": "#D97706",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 29,
+      "color": "#003B70"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#003B70"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#003B70"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#52667B"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F3F6FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DCE5EF"
+              }
+            },
+            "radius": 5
+          }
+        ]
+      }
+    }
+  }
+}

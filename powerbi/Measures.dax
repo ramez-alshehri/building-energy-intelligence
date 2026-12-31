@@ -1,0 +1,108 @@
+// Save each measure separately in Desktop. Numbers stored as fractions use Percentage format.
+
+Observed Electricity kWh =
+SUM ( ObservationHour[electricity_kwh] )
+
+Reported Floor Area m2 =
+SUM ( Building[reported_floor_area_sqm] )
+
+Electricity EUI kWh per m2 =
+DIVIDE ( [Observed Electricity kWh], [Reported Floor Area m2] )
+
+Cooling Thermal kWh =
+SUM ( ObservationHour[cooling_thermal_kwh] )
+
+Nominal Building Hours =
+COUNTROWS ( ObservationHour )
+
+Observed Electricity Hours =
+COUNT ( ObservationHour[electricity_kwh] )
+
+Observed Cooling Hours =
+COUNT ( ObservationHour[cooling_thermal_kwh] )
+
+Complete Coincident Peak kW =
+VAR ScopeBuildings = COUNTROWS ( VALUES ( Building[building_id] ) )
+VAR HourTotals =
+    ADDCOLUMNS (
+        VALUES ( ObservationHour[nominal_timestamp] ),
+        "@Finite", CALCULATE ( COUNT ( ObservationHour[electricity_kwh] ) ),
+        "@Load", CALCULATE ( SUM ( ObservationHour[electricity_kwh] ) )
+    )
+RETURN
+    IF ( ScopeBuildings > 0, MAXX ( FILTER ( HourTotals, [@Finite] = ScopeBuildings ), [@Load] ) )
+
+Complete Electricity Site Hours =
+VAR ScopeBuildings = COUNTROWS ( VALUES ( Building[building_id] ) )
+VAR HourCounts =
+    ADDCOLUMNS (
+        VALUES ( ObservationHour[nominal_timestamp] ),
+        "@Finite", CALCULATE ( COUNT ( ObservationHour[electricity_kwh] ) )
+    )
+RETURN IF ( ScopeBuildings > 0, COALESCE ( COUNTROWS ( FILTER ( HourCounts, [@Finite] = ScopeBuildings ) ), 0 ) )
+
+Expected Electricity kWh =
+SUM ( ObservationHour[expected_electricity_kwh] )
+
+Paired Observed Electricity kWh =
+CALCULATE ( [Observed Electricity kWh], KEEPFILTERS ( ObservationHour[evaluable] = 1 ) )
+
+Evaluable Building Hours =
+SUM ( ObservationHour[evaluable] )
+
+Flagged Building Hours =
+SUM ( ObservationHour[flagged] )
+
+Anomaly Rate =
+DIVIDE ( [Flagged Building Hours], [Evaluable Building Hours] )
+
+Potential Excess Electricity kWh =
+SUM ( ObservationHour[potential_excess_kwh] )
+
+Hypothetical Tariff USD per kWh =
+VAR DefaultRate =
+    CALCULATE ( MAX ( Tariff[usd_per_kwh] ), REMOVEFILTERS ( Tariff ), Tariff[scenario] = "Reference illustrative" )
+RETURN SELECTEDVALUE ( Tariff[usd_per_kwh], DefaultRate )
+
+Hypothetical Excess Cost USD =
+[Potential Excess Electricity kWh] * [Hypothetical Tariff USD per kWh]
+
+Episode Hypothetical Cost USD =
+SUM ( Episode[potential_excess_kwh] ) * [Hypothetical Tariff USD per kWh]
+
+Investigation Priority =
+VAR __Key = SELECTEDVALUE ( Episode[episode_key] )
+VAR __Rate = [Hypothetical Tariff USD per kWh]
+VAR __Excess = SELECTEDVALUE ( Episode[potential_excess_kwh] )
+VAR __Duration = SELECTEDVALUE ( Episode[hours] )
+VAR __BuildingKey = SELECTEDVALUE ( Episode[building_id] )
+VAR __Started = SELECTEDVALUE ( Episode[start_nominal] )
+VAR __Ahead =
+    FILTER (
+        ALLSELECTED ( Episode ),
+        Episode[potential_excess_kwh] > __Excess ||
+            ( Episode[potential_excess_kwh] = __Excess &&
+                ( Episode[hours] > __Duration ||
+                  ( Episode[hours] = __Duration &&
+                    ( Episode[building_id] < __BuildingKey ||
+                      ( Episode[building_id] = __BuildingKey && Episode[start_nominal] < __Started ) ) ) ) )
+    )
+RETURN IF ( NOT ISBLANK ( __Key ) && __Rate > 0, 1 + COALESCE ( COUNTROWS ( __Ahead ), 0 ) )
+
+Positive Episodes Starting in Scope =
+COALESCE ( CALCULATE ( COUNTROWS ( Episode ), KEEPFILTERS ( Episode[sign] = "positive" ) ), 0 )
+
+Negative Episodes Starting in Scope =
+COALESCE ( CALCULATE ( COUNTROWS ( Episode ), KEEPFILTERS ( Episode[sign] = "negative" ) ), 0 )
+
+// Within a unique evidence row only. WAPE is stored in percentage units.
+MAE kWh = SELECTEDVALUE ( ModelMetrics[mae_kwh] )
+
+RMSE kWh = SELECTEDVALUE ( ModelMetrics[rmse_kwh] )
+
+WAPE = DIVIDE ( SELECTEDVALUE ( ModelMetrics[wape_percent] ), 100 )
+
+Model Coverage = SELECTEDVALUE ( ModelMetrics[coverage_fraction] )
+
+Top One Percent Squared Error Share =
+SELECTEDVALUE ( ModelErrorTail[top_1pct_squared_error_share] )

@@ -1,0 +1,4 @@
+scenario,currency,usd_per_kwh,assumption
+Low illustrative,USD,0.08,Hypothetical
+Reference illustrative,USD,0.12,Hypothetical
+High illustrative,USD,0.18,Hypothetical

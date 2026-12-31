@@ -25,4 +25,14 @@ The owner authorized these status changes following external review. Nominal ali
 
 On the final holdout, neither ridge improved MAE or WAPE over either reference baseline. Both had lower RMSE than the seasonal reference and higher RMSE than the historical reference. Extreme observed readings dominate squared errors. Anomaly signals are research-level investigation candidates, and potential excess energy is not confirmed waste. Physical timestamp alignment remains unverified, the floor-area definition remains provisional, and redistribution rights remain unresolved.
 
+D18. Use three common positive flat USD tariffs as hypothetical P09 scenarios and rank episodes by approved ties. P10 uses a private local star export and Desktop authoring checkpoint.
+
+D19. Author P10 as native PBIR pages in the private local project. Use the approved palette and measure bindings. Disable report data export. Keep the single-building February 2016 temperature scatter independent of other visual interactions. Use the two disconnected evidence partition slicers to select frozen common-population scores. The page implementation remains pending Desktop validation and review.
+
+D20. Refine P10 presentation on the owner-tested native report using the approved palette. Keep the existing analytical and interaction definitions. The residual chart retains extreme observations and uses visual formatting to manage density. Use display formatting for table numbers and episode sign. Desktop visual review is pending.
+
+D21. Use the owner-reviewed Desktop snapshot as the P10 final polish baseline. Preserve the manually sized model views and the tested analytical behavior. Remove model evidence totals through the native display switch and retain full episode keys in the analytical bindings. Final visual review and approval remain pending.
+
+D22. Record the owner's acceptance of P09 and P10 as Approved — Research Scope. The owner confirmed that the final Desktop Refresh completed without errors and accepted the reviewed KPI displays, visuals and interactions, including minor Executive Overview truncation. This closes the review gates in D19–D21. The manual test evidence is recorded in VALIDATION.md. The report remains private and the research limitations remain in force. Batch 05 requires separate authorization.
+
 Record future changes with evidence, alternatives, rationale and owner approval. Do not silently change scope or test protocol.

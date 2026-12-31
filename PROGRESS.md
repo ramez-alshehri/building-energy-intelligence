@@ -1,6 +1,8 @@
 # Progress
 
 ## Current status
+
+**Overall progress: 11/14 approved stages (78.6%).**
 - P00-A: approved.
 - P00-B: approved.
 - P01: approved.
@@ -14,9 +16,11 @@
 - P06: Approved — Research Scope. 2016 EDA and SQL reconciliation passed.
 - P07: Approved — Research Scope. Frozen models evaluated once on 2017.
 - P08: Approved — Research Scope. Frozen residual policy evaluated once on 2017.
-- P09 through P13: not started.
+- P09: Approved — Research Scope. Owner acceptance followed the KPI reconciliation.
+- P10: Approved — Research Scope. The owner accepted the Desktop report and confirmed an error-free Refresh.
+- P11 through P13: not started.
 
-The 20-building cohort is locked. Batch 02 preparation and local SQL are implemented. Batch 02 is Approved — Research Scope following external review, as authorized by the owner. Batch 03 is Approved — Research Scope following external technical and diagnostic review. Dashboard work has not started.
+The 20-building cohort is locked. Batch 02 preparation and local SQL are implemented. Batch 02 is Approved — Research Scope following external review, as authorized by the owner. Batch 03 is Approved — Research Scope following external technical and diagnostic review. Batch 04 is Approved — Research Scope following the owner's final Desktop review.
 
 ## Task log
 
@@ -165,6 +169,14 @@ One authorized frozen reconstruction reproduced the original validation and hold
 
 The owner authorized recording P06, P07 and P08 as Approved — Research Scope following external technical and diagnostic review. On the final holdout, neither ridge improved MAE or WAPE over either reference baseline. Both had lower RMSE than the seasonal reference and higher RMSE than the historical reference. Extreme observed readings dominate squared errors. Anomaly signals are research-level investigation candidates, and potential excess energy is not confirmed waste. Physical timestamp alignment remains unverified, the floor-area definition remains provisional, and redistribution rights remain unresolved. Batch 04 has not started and requires separate authorization.
 
+## Historical Batch 04 manual authoring checkpoint
+
+P09 SQL, Python, frozen anomaly and tariff reconciliation passed. P10 prepared eight local star tables, M and DAX definitions, validation queries, a theme and a five-page layout. Installed Power BI Desktop is 2.154.1260.0. Native authoring requires the Desktop UI in this environment. Desktop refresh, DAX execution and report rendering have not run. See BUSINESS_ANALYSIS.md and POWER_BI_GUIDE.md. Batch 05 has not started.
+
+## Historical P10 local semantic model checkpoint
+
+The local P10 semantic model was built in the existing unsaved Desktop session. Eight Import tables, six active single-direction relationships and 26 measures were verified. Full XMLA refresh and post-relationship calculation succeeded. Annual, fold, tariff and ranking DAX checks passed against approved receipts and four independent SQLite filter cases. No report pages were authored, and P09 and P10 have not been approved. After owner review, manually turn off per-file Auto date/time and Save As a new private PBIP or PBIX under artifacts/batch04/. See POWER_BI_GUIDE.md.
+
 ## Update template
 - Task ID:
 - Status (not started / in progress / implemented pending review / approved / blocked):
@@ -173,3 +185,35 @@ The owner authorized recording P06, P07 and P08 as Approved — Research Scope f
 - Findings:
 - Blockers:
 - Next proposed task:
+
+## Historical P10 native PBIR authoring checkpoint
+
+The saved local P10 project now contains five native PBIR pages and the approved embedded theme. Static validation passed for 103 PBIR definition documents, 95 visuals (48 data-bound), 11 configured filter expressions and all navigation targets. All 15 semantic-model files in the pre-authoring hash manifest remain byte-identical. Desktop reopening, rendering and live report interactions remain pending. P09 and P10 remain pending review.
+
+Power BI Desktop and its local engine were closed before editing. The private backup is `artifacts/batch04/backups/pre-pbir-20261231-143556/project.zip`. The report remains under `artifacts/batch04/`. Run details are in VALIDATION.md. No data exports or model calculations were regenerated.
+
+## Historical P10 visual refinement checkpoint
+
+The owner confirmed that the prior report functionality, slicers, model metrics and chart interactions worked in Desktop. The refined native report is saved locally and awaits manual visual review in Fit to page. P09 and P10 remain pending review.
+
+The refinement passed 103 official PBIR schema validations, 95 exact visual-behavior comparisons, 14 configured filter-expression checks and layout bounds and overlap checks. All 18 semantic-model and local cache files matched the backup SHA-256 manifest. Static Segoe UI measurements checked 22 text boxes, 14 card heights and the widths of the two-year electricity and cooling totals.
+
+Changes cover the 95 native visual definitions, embedded theme, theme source, authoring script and project handoff documentation. The pre-refinement backup is `artifacts/batch04/backups/pre-visual-refinement-20261231-150412/project.zip`.
+
+## Historical P10 final visual polish
+
+The owner visually reviewed the saved five-page PBIP in Desktop and confirmed that its filters and analytical interactions work. The final polish is applied to that saved report and awaits a focused Desktop visual check. P09 and P10 remain pending approval.
+
+The final polish passed 103 PBIR schema checks, 95 behavior comparisons, 13 configured filter-expression checks, and layout boundary and overlap checks. Two isolated candidates produced the same 104 files byte-for-byte, including the theme. The live project matches the candidate. All 18 semantic-model and cache files matched the pre-polish SHA-256 manifest. Static Segoe UI checks passed for 22 text boxes and the 14 card height budgets and both two-year electricity and cooling total widths.
+
+The polish changed 20 private native visual definitions and updated the authoring script and project documentation. The backup is `artifacts/batch04/backups/pre-final-polish-20261231-152453/project.zip`.
+
+## Batch 04 owner approval and closure
+
+Batch 04 is Approved — Research Scope. The owner accepted P09 and P10 and explicitly confirmed that the final Power BI Desktop Refresh completed without errors. Overall progress is 11/14 approved stages (78.6%), counting P00 through P13 as stages. P11, P12 and P13 have not started.
+
+The owner confirmed successful rendering on all five pages, accepted the final OpenBlue-inspired visual design, verified complete KPI values and tested navigation and slicers. All four models were visible in each evidence table. Full episode identifiers were readable on Anomaly Investigation. The owner accepted minor truncation on Executive Overview. Refresh and these visual tests were performed by the owner.
+
+The read-only closure checks passed for 103 PBIR schema documents, the local PBIP links, 95 visual positions, 48 bound queries, 25 navigation actions, 14 configured filter expressions, and the eight tables, six relationships and 26 measures in the saved semantic model. All seven owner-read KPI values match BUSINESS_ANALYSIS.md. The anomaly rate and hypothetical cost also passed an arithmetic check. Both Batch 04 Python scripts parsed successfully. Compared with the pre-polish snapshot, the Desktop-saved model has cache/settings differences and TMDL metadata changes for culture suggestions, Power Query ordering and Calendar date annotations. Relationship, Power Query expression and measure definitions were unchanged in this comparison. The saved report retains the candidate's visual layout, bound queries and interactions. Desktop saved the 2017 year selection and opening page and omitted the explicit totals formatting override from the two model tables. The owner confirmed that all four model rows remained visible. No PBIP or model files were edited during closure.
+
+Physical timestamp alignment remains unverified. The floor-area definition remains provisional. Redistribution rights remain unresolved and the report, data and restricted artifacts stay local. Ridge did not outperform the references on holdout MAE or WAPE, and extreme observed readings dominate squared errors. Anomalies are research-level investigation candidates. Potential excess is not confirmed waste. Scenario costs use hypothetical tariffs and are not actual bills or guaranteed savings.

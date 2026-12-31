@@ -1,0 +1,26 @@
+// Run as a DAX query after Desktop setup. Compare results to validation.json and the guide.
+EVALUATE
+SUMMARIZECOLUMNS (
+    Calendar[year],
+    "Electricity", [Observed Electricity kWh],
+    "EUI", [Electricity EUI kWh per m2],
+    "Peak", [Complete Coincident Peak kW],
+    "CompleteHours", [Complete Electricity Site Hours],
+    "Cooling", [Cooling Thermal kWh],
+    "NominalRows", [Nominal Building Hours],
+    "ElectricityHours", [Observed Electricity Hours],
+    "CoolingHours", [Observed Cooling Hours]
+)
+ORDER BY Calendar[year]
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    ObservationHour[partition],
+    "Expected", [Expected Electricity kWh],
+    "Evaluable", [Evaluable Building Hours],
+    "Flagged", [Flagged Building Hours],
+    "AnomalyRate", [Anomaly Rate],
+    "Excess", [Potential Excess Electricity kWh],
+    "HypotheticalCost", [Hypothetical Excess Cost USD]
+)
+ORDER BY ObservationHour[partition]
