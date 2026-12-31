@@ -11,9 +11,12 @@
 - P03-C: Approved — Research Scope. The owner-authorized cohort policy was verified and the cohort is locked.
 - P04: Approved — Research Scope. Weather linkage uses nominal labels.
 - P05: Approved — Research Scope. Local SQLite and SQL validation results apply to the authorized scope.
-- P06–P13: not started.
+- P06: Approved — Research Scope. 2016 EDA and SQL reconciliation passed.
+- P07: Approved — Research Scope. Frozen models evaluated once on 2017.
+- P08: Approved — Research Scope. Frozen residual policy evaluated once on 2017.
+- P09 through P13: not started.
 
-The 20-building cohort is locked. Batch 02 preparation and local SQL are implemented. Batch 02 is Approved — Research Scope following external review, as authorized by the owner. Model training and dashboard work have not started.
+The 20-building cohort is locked. Batch 02 preparation and local SQL are implemented. Batch 02 is Approved — Research Scope following external review, as authorized by the owner. Batch 03 is Approved — Research Scope following external technical and diagnostic review. Dashboard work has not started.
 
 ## Task log
 
@@ -137,6 +140,30 @@ Git verified all 19 expected pending paths, 26 ignored local files, an empty sta
 ## External acceptance â€” Batch 02
 
 The owner authorized recording P03-C, P04 and P05 as Approved — Research Scope following external review. Physical timestamp alignment remains unverified, the floor-area definition remains provisional and redistribution rights remain unresolved. Batch 03 requires separate authorization. Before modeling, define feature and target completeness and fit preprocessing on training data only.
+
+## P06 development-period analysis
+
+The 2016 EDA passed input, cohort and SQL reconciliation checks. Results and the local figure are documented in EDA_REPORT.md. MODELING_PROTOCOL.md defines prediction, completeness, splitting and calibration before model fitting. At this checkpoint, P07 and P08 were pending and holdout outcomes had not been opened.
+
+## P07 model development
+
+Training-only models and validation comparisons passed. Meter and nominal weather ridge won within their respective paths on identical validation rows by MAE. See MODEL_REPORT.md. At this checkpoint the holdout had not been opened, pending anomaly calibration and the policy freeze.
+
+## P08 freeze and holdout checkpoint
+
+Calibration used only 2016 validation. The immutable snapshot preceded one 2017 evaluation. The seasonal reference had lower holdout MAE and WAPE than either ridge. The meter-only ledger contains 386 positive and 380 negative qualifying episodes. Tests and integrity checks passed. See ANOMALY_DETECTION.md and MODEL_REPORT.md. External review is next. Batch 04 has not started.
+
+## Batch 03 technical acceptance audit
+
+At the initial audit checkpoint, the recommendation was CONDITIONAL PASS for nominal research and portfolio use. Independent checks reconciled the 2016 EDA, predictor availability, pooled metrics from building summaries, and the 2017 episode ledger and denominators. The extreme residual concentration, published thermal magnitudes and absent hourly prediction ledger limit acceptance. No model was fitted, re-scored or recalibrated during the review. See BATCH03_TECHNICAL_REVIEW.md. Batch 04 has not started.
+
+## Final Batch 03 diagnostic verification
+
+One authorized frozen reconstruction reproduced the original validation and holdout metrics, all 20 validation-derived MAD thresholds and every episode. All 29 checked extreme observations matched the pinned raw file. Prediction and anomaly ledgers are hashed and ignored locally. The diagnostic checkpoint retained the prior CONDITIONAL PASS recommendation before external approval. Batch 04 has not started.
+
+## Batch 03 external approval
+
+The owner authorized recording P06, P07 and P08 as Approved — Research Scope following external technical and diagnostic review. On the final holdout, neither ridge improved MAE or WAPE over either reference baseline. Both had lower RMSE than the seasonal reference and higher RMSE than the historical reference. Extreme observed readings dominate squared errors. Anomaly signals are research-level investigation candidates, and potential excess energy is not confirmed waste. Physical timestamp alignment remains unverified, the floor-area definition remains provisional, and redistribution rights remain unresolved. Batch 04 has not started and requires separate authorization.
 
 ## Update template
 - Task ID:

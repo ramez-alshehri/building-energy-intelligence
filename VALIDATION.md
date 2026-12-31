@@ -28,3 +28,11 @@
 P04 validates the source-intended nominal join with approved use limited to research. Reconcile unique keys, row counts, weather misses and original fields. Use DST and match filters for the weather pathway, with 2016 train and validation folds and a separate 2017 holdout. Six output digests and pinned input integrity passed. Physical alignment remains an explicit scientific limitation. See DATA_PREPARATION.md.
 
 P05 verified SQLite database integrity, referential integrity, fold and join coverage and independent Python reconciliation for energy, intensity and nominal peak. See DATABASE.md. Power BI reconciliation remains in its own stage.
+
+## Batch 03 checks
+
+EDA verified the development partition, pinned cohort and input fingerprints and reconciled totals, intensity and nominal peak against SQLite. Modeling fixtures covered missing and zero targets, strictly past observations, WAPE with a zero denominator and a ridge fit. Common validation populations agreed. Replay of 2016 validation metrics was identical before freezing. Episode fixtures validated strict bounds, missing and interrupted hours, signed minimum-duration groups and positive excess accounting. The single 2017 run verified frozen code and inputs, source and cohort integrity, common-population counts and excess reconciliation. The full local receipts remain ignored.
+
+## Final frozen diagnostic verification
+
+The owner-authorized diagnostic script verified frozen model, preprocessing, policy, cohort and source fingerprints before scoring. Independent native and common metrics, 20 MAD thresholds and both episode ledgers reconciled. Numeric tolerance was relative 1e-10 and absolute 1e-8. Keys, boundaries and counts matched exactly. The fixture covered zero MAD, zero WAPE denominator, gaps, signs and building separation. All 29 checked extreme keys matched the raw source. Post-write digest, row-count and Git exclusion checks passed. See BATCH03_TECHNICAL_REVIEW.md for local schemas and remaining limitations.

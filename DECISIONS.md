@@ -16,7 +16,13 @@
 | D12 | Treat Bull site and hour equality as nominal alignment | Primary sources confirm a local label convention. Physical DST mapping and interval boundaries remain unresolved. D13 authorizes a nominal research join within this limitation. | Evidence in force under D13 |
 | D13 | Use the documented Bull nominal weather join for research and portfolio analysis | Owner authorized exact site/label matching. Preserve complete meter-only rows and exclude potential DST labels from the weather pathway. Physical alignment remains unresolved. | Approved — Research Scope (P04) |
 | D14 | Use local SQLite for the Batch 02 SQL implementation | PostgreSQL commands are unavailable. Python standard-library SQLite supplies strict types, keys and reproducible analytical views without installation. | Approved — Research Scope (P05) |
+| D15 | Fit and select separate meter and nominal weather paths under a frozen research protocol | 2016 training and common validation only. Both ridge candidates won within their pathways by validation MAE. Holdout comparisons do not revise the policy. | Approved — Research Scope (P07) |
+| D16 | Screen signed residual episodes with 2016 validation thresholds | Use the meter-only model, per-building median and MAD bounds and a minimum of three consecutive nominal hours. Keep the potential excess quantity separate from causal claims. | Approved — Research Scope (P08) |
 
 The owner authorized these status changes following external review. Nominal alignment is approved for research use. Physical alignment remains unverified, the floor-area definition is provisional and redistribution rights remain unresolved. Batch 03 requires separate authorization, explicit feature and target completeness rules and training-only preprocessing.
+
+| D17 | Record external acceptance of Batch 03 | Owner authorized recording P06, P07 and P08 after external technical and diagnostic review. Frozen models, evaluations, thresholds and diagnostic findings are preserved. | Approved — Research Scope |
+
+On the final holdout, neither ridge improved MAE or WAPE over either reference baseline. Both had lower RMSE than the seasonal reference and higher RMSE than the historical reference. Extreme observed readings dominate squared errors. Anomaly signals are research-level investigation candidates, and potential excess energy is not confirmed waste. Physical timestamp alignment remains unverified, the floor-area definition remains provisional, and redistribution rights remain unresolved.
 
 Record future changes with evidence, alternatives, rationale and owner approval. Do not silently change scope or test protocol.
